@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEAR Framework — Organisational Bereavement Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #45423D;
+    --ink-light: #7a776f;
+    --ink-faint: #f0ede8;
+    --h-color: #6B8F71;
+    --e-color: #5B7FA6;
+    --a-color: #9B7BAE;
+    --r-color: #C47E5A;
+    --white: #ffffff;
+    --card-bg: #faf9f7;
+    --border: #e4e0d8;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(69,66,61,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f2ed;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header-left h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+  }
+  .header-left p {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    text-align: right;
+  }
+  .header-badge span {
+    display: block;
+    font-size: 10px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+  }
+  .intro p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-light);
+    max-width: 780px;
+    line-height: 1.7;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-light);
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--ink-faint);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--h-color), var(--e-color), var(--a-color), var(--r-color));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 48px 80px;
+  }
+
+  /* ── DIMENSION CARDS ── */
+  .dimension {
+    margin-bottom: 40px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--white);
+  }
+
+  .dimension-header {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .dimension[data-dim="H"] .dimension-header { background: var(--h-color); }
+  .dimension[data-dim="E"] .dimension-header { background: var(--e-color); }
+  .dimension[data-dim="A"] .dimension-header { background: var(--a-color); }
+  .dimension[data-dim="R"] .dimension-header { background: var(--r-color); }
+
+  .dim-letter {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .dim-title-wrap h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.2px;
+  }
+  .dim-title-wrap p {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+  }
+  .dim-score-pill {
+    margin-left: auto;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    padding: 14px 28px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── QUESTION ROW ── */
+  .question-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .question-row:last-child { border-bottom: none; }
+  .question-row:hover { background: var(--card-bg); }
+
+  .question-text {
+    flex: 1;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.6;
+    padding-top: 4px;
+  }
+
+  .rating-group {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .rating-btn {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-light);
+    transition: all 0.15s;
+    position: relative;
+  }
+  .rating-btn:hover {
+    border-color: var(--ink-light);
+    color: var(--ink);
+  }
+
+  /* Active states per dimension */
+  .dimension[data-dim="H"] .rating-btn.active { background: var(--h-color); border-color: var(--h-color); color: #fff; }
+  .dimension[data-dim="E"] .rating-btn.active { background: var(--e-color); border-color: var(--e-color); color: #fff; }
+  .dimension[data-dim="A"] .rating-btn.active { background: var(--a-color); border-color: var(--a-color); color: #fff; }
+  .dimension[data-dim="R"] .rating-btn.active { background: var(--r-color); border-color: var(--r-color); color: #fff; }
+
+  .rating-labels {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    padding-top: 42px;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* ── SCALE LEGEND ── */
+  .scale-legend {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 28px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .scale-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-light);
+  }
+  .scale-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--ink-faint);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-light);
+  }
+
+  /* ── RESULTS PANEL ── */
+  .results-panel {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px;
+    margin-top: 48px;
+    display: none;
+  }
+  .results-panel.visible { display: block; }
+
+  .results-panel h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .results-panel > p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .result-card {
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .result-card[data-dim="H"] { background: rgba(107,143,113,0.1); border: 1px solid rgba(107,143,113,0.25); }
+  .result-card[data-dim="E"] { background: rgba(91,127,166,0.1); border: 1px solid rgba(91,127,166,0.25); }
+  .result-card[data-dim="A"] { background: rgba(155,123,174,0.1); border: 1px solid rgba(155,123,174,0.25); }
+  .result-card[data-dim="R"] { background: rgba(196,126,90,0.1); border: 1px solid rgba(196,126,90,0.25); }
+
+  .result-letter {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .result-card[data-dim="H"] .result-letter { color: var(--h-color); }
+  .result-card[data-dim="E"] .result-letter { color: var(--e-color); }
+  .result-card[data-dim="A"] .result-letter { color: var(--a-color); }
+  .result-card[data-dim="R"] .result-letter { color: var(--r-color); }
+
+  .result-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+  }
+
+  .result-gauge {
+    height: 6px;
+    background: rgba(69,66,61,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .result-gauge-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+  }
+  .result-card[data-dim="H"] .result-gauge-fill { background: var(--h-color); }
+  .result-card[data-dim="E"] .result-gauge-fill { background: var(--e-color); }
+  .result-card[data-dim="A"] .result-gauge-fill { background: var(--a-color); }
+  .result-card[data-dim="R"] .result-gauge-fill { background: var(--r-color); }
+
+  .result-pct {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .result-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-light);
+    margin-top: 4px;
+  }
+
+  .overall-score {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .overall-left h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .overall-left p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-top: 4px;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .overall-pct {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .overall-pct span {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink-light);
+  }
+
+  .priority-list {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .priority-list h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .priority-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .priority-item:last-child { border-bottom: none; }
+  .priority-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .priority-tag.gap { background: rgba(196,126,90,0.15); color: var(--r-color); }
+  .priority-tag.strength { background: rgba(107,143,113,0.15); color: var(--h-color); }
+  .priority-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ── CTA ── */
+  .cta-bar {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .cta-bar p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+  .cta-bar a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 0;
+  }
+  .footer p {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .footer a:hover { color: #fff; }
+
+  @media (max-width: 700px) {
+    .header, .intro, .progress-bar-wrap, .footer { padding-left: 20px; padding-right: 20px; }
+    .container { padding: 24px 20px 60px; }
+    .question-row { flex-direction: column; gap: 12px; }
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+    .dimension-header { flex-wrap: wrap; }
+  }
+
+  /* Tooltip */
+  .rating-btn[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 400;
+    white-space: nowrap;
+    padding: 4px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>HEAR Framework — Workplace Bereavement Assessment</h1>
+    <p>Rate your organisation's current bereavement support capability across four dimensions</p>
+  </div>
+  <div class="header-badge">
+    Grief Australia
+    <span>www.grief.org.au</span>
+  </div>
+</div>
+
+<div class="intro">
+  <p>This tool helps you assess how well your organisation currently supports bereaved employees. For each statement, select the rating that most accurately reflects your current practice. Complete all sections to generate your HEAR capability profile and identify priority areas for development.</p>
+</div>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">Assessment progress</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 of 38 answered</span>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════════ H — HOLD SPACE ═══════════════ -->
+  <div class="dimension" data-dim="H">
+    <div class="dimension-header">
+      <div class="dim-letter">H</div>
+      <div class="dim-title-wrap">
+        <h2>Hold Space — Emotional Support</h2>
+        <p>Empathy, compassion and ongoing emotional presence for the bereaved employee</p>
+      </div>
+      <div class="dim-score-pill" id="score-H">—</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Manager — Emotional Support</div>
+      <div class="question-row">
+        <div class="question-text">My manager conveys genuine empathy and compassion directly to employees who are bereaved.</div>
+        <div class="rating-group" data-dim="H" data-id="h1">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager provides ongoing emotional support, checking in with the employee about their wellbeing over time rather than only immediately after the loss.</div>
+        <div class="rating-group" data-dim="H" data-id="h2">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Organisation — Emotional Support</div>
+      <div class="question-row">
+        <div class="question-text">Organisational representatives beyond the direct manager (e.g., HR, senior leaders) convey genuine empathy and compassion to bereaved employees.</div>
+        <div class="rating-group" data-dim="H" data-id="h3">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Our organisation actively fosters a healthy, supportive work environment where employees feel safe to be open about grief.</div>
+        <div class="rating-group" data-dim="H" data-id="h4">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Co-workers — Emotional Support</div>
+      <div class="question-row">
+        <div class="question-text">Co-workers offer emotional support to bereaved colleagues (e.g., talking with them about their loss, checking in on their wellbeing).</div>
+        <div class="rating-group" data-dim="H" data-id="h5">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Co-workers give bereaved colleagues space to avoid being overwhelmed, understanding when the individual needs quiet or time to themselves.</div>
+        <div class="rating-group" data-dim="H" data-id="h6">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Co-workers provide ongoing emotional support to bereaved colleagues over time, not just in the days immediately following the loss.</div>
+        <div class="rating-group" data-dim="H" data-id="h7">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-legend">
+      <span style="font-size:11px;font-weight:500;color:var(--ink-light);">Rating scale:</span>
+      <div class="scale-item"><div class="scale-dot">1</div> Not in place</div>
+      <div class="scale-item"><div class="scale-dot">2</div> Rarely occurs</div>
+      <div class="scale-item"><div class="scale-dot">3</div> Mostly in place</div>
+      <div class="scale-item"><div class="scale-dot">4</div> Consistently in place</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ E — ENGAGE OPENLY ═══════════════ -->
+  <div class="dimension" data-dim="E">
+    <div class="dimension-header">
+      <div class="dim-letter">E</div>
+      <div class="dim-title-wrap">
+        <h2>Engage Openly — Communication</h2>
+        <p>Clear, proactive and ongoing communication between the organisation and the bereaved employee</p>
+      </div>
+      <div class="dim-score-pill" id="score-E">—</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Manager — Communication</div>
+      <div class="question-row">
+        <div class="question-text">My manager provides employees with clear information about bereavement leave policies and available resources (e.g., Employee Assistance Program, counselling benefits).</div>
+        <div class="rating-group" data-dim="E" data-id="e1">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager ensures employees know they are welcome to raise concerns or needs at any point during bereavement, and has referral information readily available.</div>
+        <div class="rating-group" data-dim="E" data-id="e2">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager actively initiates conversations with the bereaved employee rather than waiting for the employee to raise their own needs.</div>
+        <div class="rating-group" data-dim="E" data-id="e3">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager provides ongoing opportunities for the employee to communicate their needs as those needs change over time.</div>
+        <div class="rating-group" data-dim="E" data-id="e4">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager is responsive to emails, calls or messages from a bereaved employee in a timely manner.</div>
+        <div class="rating-group" data-dim="E" data-id="e5">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Organisation — Communication</div>
+      <div class="question-row">
+        <div class="question-text">Our organisation has clear mechanisms for communicating news of a loss to the wider team (e.g., via email, team meetings or appropriate informal channels).</div>
+        <div class="rating-group" data-dim="E" data-id="e6">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">An organisational representative beyond the direct manager (e.g., HR) proactively informs employees about bereavement policies and available support services.</div>
+        <div class="rating-group" data-dim="E" data-id="e7">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Information about bereavement policies is clear and consistent across the organisation so employees receive the same guidance regardless of who they speak with.</div>
+        <div class="rating-group" data-dim="E" data-id="e8">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Organisational representatives check in with the bereaved employee about their wellbeing and needs over time, not only in the immediate aftermath of the loss.</div>
+        <div class="rating-group" data-dim="E" data-id="e9">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Organisational representatives are responsive to calls, emails or messages from a bereaved employee.</div>
+        <div class="rating-group" data-dim="E" data-id="e10">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Co-workers — Communication</div>
+      <div class="question-row">
+        <div class="question-text">Co-workers check in with the bereaved employee over time to ask about their wellbeing or needs.</div>
+        <div class="rating-group" data-dim="E" data-id="e11">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Co-workers are able to share news of a loss within the team in a sensitive and appropriate way.</div>
+        <div class="rating-group" data-dim="E" data-id="e12">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-legend">
+      <span style="font-size:11px;font-weight:500;color:var(--ink-light);">Rating scale:</span>
+      <div class="scale-item"><div class="scale-dot">1</div> Not in place</div>
+      <div class="scale-item"><div class="scale-dot">2</div> Rarely occurs</div>
+      <div class="scale-item"><div class="scale-dot">3</div> Mostly in place</div>
+      <div class="scale-item"><div class="scale-dot">4</div> Consistently in place</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ A — ACCOMMODATE NEEDS ═══════════════ -->
+  <div class="dimension" data-dim="A">
+    <div class="dimension-header">
+      <div class="dim-letter">A</div>
+      <div class="dim-title-wrap">
+        <h2>Accommodate Needs — Flexible Support</h2>
+        <p>Practical, flexible arrangements that allow the bereaved employee to work in a way that suits their needs</p>
+      </div>
+      <div class="dim-score-pill" id="score-A">—</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Manager — Accommodation</div>
+      <div class="question-row">
+        <div class="question-text">My manager takes the time to understand the individual accommodation needs of a bereaved employee before deciding on a plan.</div>
+        <div class="rating-group" data-dim="A" data-id="a1">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager offers a range of accommodation options to the bereaved employee (e.g., flexible deadlines, work-from-home arrangements, adjusted hours, reduced workload, modified duties).</div>
+        <div class="rating-group" data-dim="A" data-id="a2">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager makes the employee's wellbeing a priority over immediate work responsibilities during bereavement.</div>
+        <div class="rating-group" data-dim="A" data-id="a3">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager avoids placing pressure on the bereaved employee to return to work before they are ready.</div>
+        <div class="rating-group" data-dim="A" data-id="a4">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Organisation — Accommodation</div>
+      <div class="question-row">
+        <div class="question-text">Bereavement leave and accommodation approvals are straightforward and not burdensome for the employee to obtain.</div>
+        <div class="rating-group" data-dim="A" data-id="a5">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Bereavement accommodations and policies are applied consistently across the organisation, creating a sense of fairness for employees.</div>
+        <div class="rating-group" data-dim="A" data-id="a6">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">A process is in place to delegate the bereaved employee's work to others, enabling them to take leave or be accommodated without their absence creating undue pressure.</div>
+        <div class="rating-group" data-dim="A" data-id="a7">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Co-workers — Accommodation</div>
+      <div class="question-row">
+        <div class="question-text">Co-workers are willing to assist the bereaved employee with their workload when needed.</div>
+        <div class="rating-group" data-dim="A" data-id="a8">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Co-workers are understanding and supportive of the bereaved employee's need for flexibility or modified work arrangements.</div>
+        <div class="rating-group" data-dim="A" data-id="a9">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-legend">
+      <span style="font-size:11px;font-weight:500;color:var(--ink-light);">Rating scale:</span>
+      <div class="scale-item"><div class="scale-dot">1</div> Not in place</div>
+      <div class="scale-item"><div class="scale-dot">2</div> Rarely occurs</div>
+      <div class="scale-item"><div class="scale-dot">3</div> Mostly in place</div>
+      <div class="scale-item"><div class="scale-dot">4</div> Consistently in place</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ R — RECOGNISE IMPACT ═══════════════ -->
+  <div class="dimension" data-dim="R">
+    <div class="dimension-header">
+      <div class="dim-letter">R</div>
+      <div class="dim-title-wrap">
+        <h2>Recognise Impact — Acknowledgement</h2>
+        <p>Genuine acknowledgement of the loss and its ongoing effect on the employee</p>
+      </div>
+      <div class="dim-score-pill" id="score-R">—</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Manager — Recognition</div>
+      <div class="question-row">
+        <div class="question-text">My manager acknowledges the loss directly to the bereaved employee (e.g., verbal condolences, cards, a gesture of care).</div>
+        <div class="rating-group" data-dim="R" data-id="r1">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager offers ongoing acknowledgement of the loss over time (e.g., on anniversaries, significant dates or occasions).</div>
+        <div class="rating-group" data-dim="R" data-id="r2">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager does not avoid the bereaved employee or the topic of their loss following a bereavement.</div>
+        <div class="rating-group" data-dim="R" data-id="r3">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">My manager understands that bereavement may significantly affect an employee's performance and behaviour, and responds to this with support rather than judgement.</div>
+        <div class="rating-group" data-dim="R" data-id="r4">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Organisation — Recognition</div>
+      <div class="question-row">
+        <div class="question-text">Organisational representatives beyond the direct manager acknowledge the loss to the bereaved employee (e.g., via verbal condolences, cards or gestures of care).</div>
+        <div class="rating-group" data-dim="R" data-id="r5">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Co-workers — Recognition</div>
+      <div class="question-row">
+        <div class="question-text">Co-workers acknowledge the loss to the bereaved employee (e.g., via verbal condolences, cards or gestures of care).</div>
+        <div class="rating-group" data-dim="R" data-id="r6">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Co-workers offer ongoing acknowledgement of the loss over time (e.g., on anniversaries or significant dates).</div>
+        <div class="rating-group" data-dim="R" data-id="r7">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+      <div class="question-row">
+        <div class="question-text">Co-workers do not avoid the bereaved employee or the topic of their loss following a bereavement.</div>
+        <div class="rating-group" data-dim="R" data-id="r8">
+          <button class="rating-btn" data-val="1" data-tip="Not in place">1</button>
+          <button class="rating-btn" data-val="2" data-tip="Rarely">2</button>
+          <button class="rating-btn" data-val="3" data-tip="Mostly">3</button>
+          <button class="rating-btn" data-val="4" data-tip="Consistently">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-legend">
+      <span style="font-size:11px;font-weight:500;color:var(--ink-light);">Rating scale:</span>
+      <div class="scale-item"><div class="scale-dot">1</div> Not in place</div>
+      <div class="scale-item"><div class="scale-dot">2</div> Rarely occurs</div>
+      <div class="scale-item"><div class="scale-dot">3</div> Mostly in place</div>
+      <div class="scale-item"><div class="scale-dot">4</div> Consistently in place</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ RESULTS ═══════════════ -->
+  <div class="results-panel" id="resultsPanel">
+    <h2>Your HEAR Capability Profile</h2>
+    <p>The scores below reflect how your organisation is currently performing across each dimension of the HEAR Framework. Areas scoring below 50% represent the greatest opportunities for development.</p>
+
+    <div class="results-grid">
+      <div class="result-card" data-dim="H">
+        <div class="result-letter">H</div>
+        <div class="result-name">Hold Space</div>
+        <div class="result-gauge"><div class="result-gauge-fill" id="gauge-H"></div></div>
+        <div class="result-pct" id="pct-H">—<span>%</span></div>
+        <div class="result-label" id="label-H">—</div>
+      </div>
+      <div class="result-card" data-dim="E">
+        <div class="result-letter">E</div>
+        <div class="result-name">Engage Openly</div>
+        <div class="result-gauge"><div class="result-gauge-fill" id="gauge-E"></div></div>
+        <div class="result-pct" id="pct-E">—<span>%</span></div>
+        <div class="result-label" id="label-E">—</div>
+      </div>
+      <div class="result-card" data-dim="A">
+        <div class="result-letter">A</div>
+        <div class="result-name">Accommodate Needs</div>
+        <div class="result-gauge"><div class="result-gauge-fill" id="gauge-A"></div></div>
+        <div class="result-pct" id="pct-A">—<span>%</span></div>
+        <div class="result-label" id="label-A">—</div>
+      </div>
+      <div class="result-card" data-dim="R">
+        <div class="result-letter">R</div>
+        <div class="result-name">Recognise Impact</div>
+        <div class="result-gauge"><div class="result-gauge-fill" id="gauge-R"></div></div>
+        <div class="result-pct" id="pct-R">—<span>%</span></div>
+        <div class="result-label" id="label-R">—</div>
+      </div>
+    </div>
+
+    <div class="overall-score">
+      <div class="overall-left">
+        <h3>Overall HEAR Score</h3>
+        <p id="overallComment">Complete all questions to generate your full profile and recommended next steps.</p>
+      </div>
+      <div class="overall-pct" id="overallPct">—<span>%</span></div>
+    </div>
+
+    <div class="priority-list" id="priorityList">
+      <h3>Focus areas based on your responses</h3>
+    </div>
+
+    <div class="cta-bar">
+      <p>Grief Australia provides training, resources and consultancy to help organisations build bereavement capability. To find out how we can support your team, visit <a href="https://www.grief.org.au" target="_blank">www.grief.org.au</a></p>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="resetAssessment()">Start again</button>
+        <button class="btn-primary" onclick="window.print()">Print results</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>HEAR Framework Workplace Assessment — Grief Australia</p>
+  <a href="https://www.grief.org.au" target="_blank">www.grief.org.au</a>
+</div>
+
+<script>
+  // ── DATA STRUCTURE ──
+  const dims = {
+    H: { ids: ['h1','h2','h3','h4','h5','h6','h7'], vals: {} },
+    E: { ids: ['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10','e11','e12'], vals: {} },
+    A: { ids: ['a1','a2','a3','a4','a5','a6','a7','a8','a9'], vals: {} },
+    R: { ids: ['r1','r2','r3','r4','r5','r6','r7','r8'], vals: {} }
+  };
+  const totalQ = Object.values(dims).reduce((s,d)=>s+d.ids.length, 0);
+
+  // ── WIRE UP BUTTONS ──
+  document.querySelectorAll('.rating-group').forEach(group => {
+    const dim = group.dataset.dim;
+    const id  = group.dataset.id;
+    group.querySelectorAll('.rating-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        dims[dim].vals[id] = parseInt(btn.dataset.val);
+        updateProgress();
+        updateDimScore(dim);
+        checkShowResults();
+      });
+    });
+  });
+
+  function updateProgress() {
+    const answered = Object.values(dims).reduce((s,d)=>s+Object.keys(d.vals).length, 0);
+    const pct = Math.round((answered / totalQ) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = answered + ' of ' + totalQ + ' answered';
+  }
+
+  function dimLabel(pct) {
+    if (pct >= 85) return 'Strong capability';
+    if (pct >= 65) return 'Developing well';
+    if (pct >= 45) return 'Needs attention';
+    return 'Priority gap';
+  }
+
+  function updateDimScore(dim) {
+    const d = dims[dim];
+    const answered = Object.values(d.vals);
+    if (!answered.length) return;
+    const score = answered.reduce((s,v)=>s+v,0);
+    const max   = d.ids.length * 4;
+    const pct   = Math.round((score / max) * 100);
+    document.getElementById('score-' + dim).textContent = pct + '%';
+  }
+
+  function checkShowResults() {
+    const answered = Object.values(dims).reduce((s,d)=>s+Object.keys(d.vals).length, 0);
+    if (answered < totalQ) return;
+    buildResults();
+    const panel = document.getElementById('resultsPanel');
+    panel.classList.add('visible');
+    setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}), 100);
+  }
+
+  function buildResults() {
+    let totalScore = 0, totalMax = 0;
+    const priorities = [];
+
+    Object.entries(dims).forEach(([dim, d]) => {
+      const score = Object.values(d.vals).reduce((s,v)=>s+v,0);
+      const max   = d.ids.length * 4;
+      const pct   = Math.round((score / max) * 100);
+      totalScore += score;
+      totalMax   += max;
+
+      document.getElementById('gauge-' + dim).style.width = pct + '%';
+      document.getElementById('pct-' + dim).innerHTML = pct + '<span>%</span>';
+      document.getElementById('label-' + dim).textContent = dimLabel(pct);
+
+      const dimNames = { H:'Hold Space (Emotional Support)', E:'Engage Openly (Communication)', A:'Accommodate Needs (Flexibility)', R:'Recognise Impact (Acknowledgement)' };
+      if (pct < 50)       priorities.push({ type:'gap',      dim, pct, name: dimNames[dim] });
+      else if (pct >= 80) priorities.push({ type:'strength', dim, pct, name: dimNames[dim] });
+    });
+
+    const overallPct = Math.round((totalScore / totalMax) * 100);
+    document.getElementById('overallPct').innerHTML = overallPct + '<span>%</span>';
+
+    let comment = '';
+    if (overallPct >= 80)      comment = 'Your organisation demonstrates strong bereavement support capability across most dimensions. Continue to embed and model these practices to sustain your culture of care.';
+    else if (overallPct >= 60) comment = 'Your organisation has a solid foundation in bereavement support with clear opportunities to develop consistency across all dimensions.';
+    else if (overallPct >= 40) comment = 'Your organisation has some bereavement support practices in place, but significant gaps remain. Targeted training and policy review would build meaningful capability.';
+    else                       comment = 'Your organisation\'s bereavement support capability needs substantial development. Grief Australia can help you build a structured response across all four HEAR dimensions.';
+    document.getElementById('overallComment').textContent = comment;
+
+    const list = document.getElementById('priorityList');
+    const existing = list.querySelectorAll('.priority-item');
+    existing.forEach(e=>e.remove());
+
+    const gaps      = priorities.filter(p=>p.type==='gap').sort((a,b)=>a.pct-b.pct);
+    const strengths = priorities.filter(p=>p.type==='strength').sort((a,b)=>b.pct-a.pct);
+
+    const dimAdvice = {
+      H: 'Focus on equipping managers and co-workers to demonstrate empathy consistently over time, not just in the days following a loss.',
+      E: 'Review how bereavement policies and support resources are communicated, and ensure managers proactively initiate conversations with bereaved employees.',
+      A: 'Audit your return-to-work process and ensure a range of flexible accommodation options are genuinely available and consistently applied.',
+      R: 'Build acknowledgement practices into your team culture so that loss is recognised at multiple levels — by managers, the organisation and co-workers alike.'
+    };
+
+    [...gaps, ...strengths].forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'priority-item';
+      item.innerHTML = `<span class="priority-tag ${p.type}">${p.type==='gap'?'Priority gap':'Strength'}</span><p class="priority-text">${p.name} (${p.pct}%) — ${dimAdvice[p.dim]}</p>`;
+      list.appendChild(item);
+    });
+
+    if (!gaps.length && !strengths.length) {
+      const item = document.createElement('div');
+      item.className = 'priority-item';
+      item.innerHTML = `<p class="priority-text">Your scores are consistent across all dimensions. Continue to review and embed your bereavement support practices as part of your regular people and culture cycles.</p>`;
+      list.appendChild(item);
+    }
+  }
+
+  function resetAssessment() {
+    Object.values(dims).forEach(d => d.vals = {});
+    document.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.dim-score-pill').forEach(p => p.textContent = '—');
+    document.getElementById('resultsPanel').classList.remove('visible');
+    updateProgress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
